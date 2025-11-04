@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clube de Desbravadores - Guardiões do Agreste</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;transition:all 0.3s ease;}
+  body{
+    font-family:'Josefin Sans',sans-serif;
+    color:#fff;
+    background:radial-gradient(circle at top center,#8b5a38 0%,#3a1f18 80%) fixed;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,0.1)1px,transparent 1px);
+    background-size:24px 24px;
+    opacity:.3;
+    z-index:0;
+  }
+
+  header{
+    position:relative;
+    height:720px;
+    padding:0 80px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:2;
+    overflow:hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute;inset:0;
+    background:url('inicio.jpg')center/cover no-repeat;
+    filter:blur(6px)brightness(.9);
+    transform:scale(1.05);
+    z-index:0;
+  }
+  header::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(to bottom,rgba(0,0,0,.25),rgba(0,0,0,.55));
+    z-index:1;
+  }
+
+  .logo{
+    width:520px;
+    z-index:3;
+    position:relative;
+    margin-left:40px;
+    margin-top:-40px;
+  }
+
+  nav{
+    position:absolute;
+    top:50px;
+    right:80px;
+    background:linear-gradient(90deg,#EDAF90,#FFCCB2);
+    border-radius:25px;
+    padding:12px 40px;
+    display:flex;
+    gap:45px;
+    align-items:center;
+    z-index:3;
+  }
+  nav a{
+    text-decoration:none;
+    color:#000;
+    font-size:20px;
+    text-transform:lowercase;
+  }
+
+  .topo-imagens{
+    position:absolute;
+    right:60px;
+    top:160px;
+    display:grid;
+    grid-template-columns:auto auto;
+    align-items:start;
+    gap:40px 45px;
+    z-index:3;
+  }
+  .img-central, .img-lateral{
+    border-radius:25px;
+    object-fit:cover;
+    box-shadow:0 8px 18px rgba(0,0,0,.4);
+  }
+  .img-central{width:280px;height:410px;grid-row:span 2;}
+  .img-lateral{width:210px;height:180px;}
+
+  /* === EFEITO HOVER GERAL PARA IMAGENS === */
+  img:hover{
+    transform:scale(1.05);
+    filter:brightness(1.1);
+  }
+
+  main{position:relative;z-index:1;padding:40px 70px}
+  section{margin-bottom:100px}
+  h2{font-family:'Antonio',sans-serif;font-size:38px;color:#341e13;margin-bottom:10px}
+  h3{font-weight:300;font-style:italic;color:#fff;font-size:22px;margin-bottom:30px}
+
+  .momentos-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:40px}
+  .momento{display:flex;flex-direction:column;align-items:center}
+  .momento img{width:220px;height:200px;border-radius:18px;object-fit:cover;box-shadow:0 6px 12px rgba(0,0,0,.4)}
+  .momento span{background:#d9d9d9;color:#2E1A0D;font-style:italic;font-size:20px;border-radius:10px;padding:4px 16px;margin-top:8px}
+
+  .lideranca-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start}
+  .lider-grupo img{width:100%;border-radius:25px;box-shadow:0 6px 12px rgba(0,0,0,.4)}
+  .lider-pessoas{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+  .lider{text-align:center}
+  .lider img{width:120px;height:120px;border-radius:15px;object-fit:cover}
+  .lider p{font-size:14px;margin-top:6px}
+
+  #mensagem{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+    margin-top:140px;
+  }
+  .frase{
+    flex:1;
+    text-align:left;
+    font-family:'Antonio',sans-serif;
+    font-size:48px;
+    font-weight:700;
+    line-height:1.3;
+    color:#fff;
+    margin-left:40px;
+  }
+
+  .fotos-frase{
+    flex:1.2;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    grid-template-rows:repeat(2,1fr);
+    gap:25px;
+    justify-items:center;
+  }
+  .fotos-frase img{width:240px;height:280px;border-radius:22px;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+  .fotos-frase img:nth-child(1){grid-column:1;grid-row:1/span 2;align-self:center}
+  .fotos-frase img:nth-child(2){grid-column:2;grid-row:1}
+  .fotos-frase img:nth-child(3){grid-column:2;grid-row:2}
+
+  footer{
+    position:relative;
+    height:650px;
+    text-align:center;
+    color:#fff;
+    overflow:hidden;
+    margin-top:100px;
+  }
+  footer::before{
+    content:"";
+    position:absolute;inset:0;
+    background:url('clubao.jpg')center/cover no-repeat;
+    z-index:0;
+  }
+  footer::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(0,0,0,0.75),rgba(0,0,0,0.2));
+    z-index:1;
+  }
+  footer p{
+    position:relative;
+    z-index:2;
+    font-size:24px;
+    font-style:italic;
+    margin-top:70px;
+  }
+
+  .social{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    margin-top:440px;
+  }
+  .social a img{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#fff;
+    padding:6px;
+    transition:transform 0.3s ease, filter 0.3s ease;
+  }
+  .social a img:hover{
+    transform:scale(1.15);
+    filter:brightness(1.3);
+  }
+
+  @media(max-width:900px){
+    header{flex-direction:column;align-items:center;text-align:center}
+    .topo-imagens{position:static;grid-template-columns:1fr;justify-items:center}
+    .img-central,.img-lateral{width:80%;height:auto}
+    #mensagem{flex-direction:column;align-items:center;text-align:center}
+    .frase{font-size:34px;margin:0 0 40px 0}
+    footer{height:auto;padding:60px 20px}
+    .social{margin-top:40px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.png" alt="Logo Guardiões do Agreste" class="logo">
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#momentos">Momentos</a>
+    <a href="#lideranca">Liderança</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <div class="topo-imagens">
+    <img src="rayssalogo.jpg" alt="Imagem central do topo" class="img-central">
+    <img src="lenços.jpg" alt="Imagem lateral superior" class="img-lateral">
+    <img src="meninolenço.jpg" alt="Imagem lateral inferior" class="img-lateral">
+  </div>
+</header>
+
+<main>
+  <section id="momentos">
+    <h2>Nossos melhores momentos</h2>
+    <h3>eventos, programações, reuniões e muito mais!</h3>
+    <div class="momentos-grid">
+      <div class="momento"><img src="batismo.jpg" alt=""><span>batismos</span></div>
+      <div class="momento"><img src="lindo.jpg" alt=""><span>reuniões</span></div>
+      <div class="momento"><img src="geovana.jpg" alt=""><span>pelotão</span></div>
+      <div class="momento"><img src="antony.jpg" alt=""><span>fanfarra</span></div>
+    </div>
+  </section>
+
+  <section id="lideranca">
+    <h2>Liderança do clube</h2>
+    <h3>Servindo para que sua experiência seja incrível!</h3>
+    <div class="lideranca-grid">
+      <div class="lider-grupo"><img src="liderança.jpg" alt="Liderança do clube"></div>
+      <div class="lider-pessoas">
+        <div class="lider"><img src="breno.jpg" alt=""><p>Breno Tashiro<br>Diretor do clube</p></div>
+        <div class="lider"><img src="melissa.jpg" alt=""><p>Melissa Barbosa<br>Secretária</p></div>
+        <div class="lider"><img src="bergson.jpg" alt=""><p>Bergson Padilha<br>Tesoureiro</p></div>
+        <div class="lider"><img src="isabella.jpg" alt=""><p>Isabela Dayane<br>SVA</p></div>
+        <div class="lider"><img src="sidney.jpg" alt=""><p>Sidney Araújo<br>Diretor Associado</p></div>
+        <div class="lider"><img src="liss.jpg" alt=""><p>Lissette Parra<br>Diretora Associada</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mensagem">
+    <p class="frase">
+      Somos mais que um clube,<br>
+      somos uma família<br>
+      unida a caminho de Cristo
+    </p>
+    <div class="fotos-frase">
+      <img src="sidneyfogo.jpg" alt="">
+      <img src="rayssa.jpg" alt="">
+      <img src="trio.jpg" alt="">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Você é o nosso convidado a viver essa jornada conosco</p>
+  <div class="social">
+    <a href="https://www.instagram.com/guardioesdoagreste" target="_blank">
+      <img src="insta.jpg" alt="Instagram">
+    </a>
+    <a href="https://wa.me/5581999999999" target="_blank">
+      <img src="zap.jpg" alt="WhatsApp">
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>
